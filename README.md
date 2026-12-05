@@ -1,7 +1,7 @@
 # 오늘의 1분 꿀팁 · 꿀템 모음 링크 페이지
 
 유튜브 채널 [@오늘의1분꿀팁-r2g](https://www.youtube.com/@오늘의1분꿀팁-r2g) 프로필에 거는 링크 페이지입니다.
-GitHub Pages로 배포됩니다: **https://ma9027-svg.github.io/1min-tips-links/**
+GitHub Pages로 배포됩니다: **https://ma9027-svg.github.io/lmin-tips-links/**
 
 ## 구조
 
@@ -9,7 +9,19 @@ GitHub Pages로 배포됩니다: **https://ma9027-svg.github.io/1min-tips-links/
 index.html      화면 (items.json을 읽어 카드를 그림)
 items.json      꿀템 목록 — 여기만 고치면 됩니다
 assets/         상품 이미지, 파비콘, OG 이미지
+heating/        겨울 난방비 절약 계산기 (단일 HTML, 외부 라이브러리 없음)
 ```
+
+## 겨울 난방비 절약 계산기 (`/heating/`)
+
+https://ma9027-svg.github.io/lmin-tips-links/heating/ — 쇼츠에서 유입을 받는 계산기 페이지입니다.
+
+- 입력: 월 평균 난방비, 실내 설정 온도(18~26°C), 외출 시 보일러 습관, 창문·문풍지 단열 상태
+- 계산: 한국에너지공단 권장 기준(적정 20°C, 1°C당 약 7% 절감) + 외출 습관·단열 보강 항목을 더해 절감률을 내고 최대 40%까지만 반영합니다.
+  가중치·상한은 `heating/index.html`의 `BASE_TEMP`, `PCT_PER_DEG`, `HABIT`, `INSUL`, `CAP` 변수에서 바꿉니다.
+- 겨울 4개월(12~3월) 절약액은 월 절약액 × 4로 계산합니다.
+- 하단 광고 영역은 `<template id="adsense-sample">`의 코드를 `div.ad-slot` 자리에 붙이면 됩니다(승인 후).
+- 추천 꿀템 3종의 링크·가격은 `heating/index.html`의 `.items` 블록에 직접 적혀 있습니다. 가격이 바뀌면 그 부분만 수정하세요.
 
 ## 새 꿀템 추가하는 법
 
