@@ -576,12 +576,26 @@
     var winter  = monthly * WINTER_MONTHS;
     var winterNow = Math.round(bill * WINTER_MONTHS);
 
+    /* 표시용 금액은 100원 단위로 맞추고, 합계가 월 절약액과 같아지게 보정 */
+    var amts = [
+      Math.round(amtTemp / 100) * 100,
+      Math.round(amtHabit / 100) * 100,
+      Math.round(amtInsul / 100) * 100
+    ];
+    var sum = amts[0] + amts[1] + amts[2];
+    if (sum !== monthly) {
+      var big = 0;
+      if (amts[1] > amts[big]) big = 1;
+      if (amts[2] > amts[big]) big = 2;
+      amts[big] = Math.max(0, amts[big] + (monthly - sum));
+    }
+
     return {
       bill: bill, tempPct: tempPct * k, habitPct: habitPct * k, insulPct: insulPct * k,
       total: total, capped: capped,
-      amtTemp: Math.round(amtTemp / 10) * 10,
-      amtHabit: Math.round(amtHabit / 10) * 10,
-      amtInsul: Math.round(amtInsul / 10) * 10,
+      amtTemp: amts[0],
+      amtHabit: amts[1],
+      amtInsul: amts[2],
       monthly: monthly, winter: winter, winterNow: winterNow,
       winterAfter: winterNow - winter
     };
