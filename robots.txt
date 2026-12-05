@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /margin/
+Allow: /heating/
 
 Sitemap: https://ma9027-svg.github.io/lmin-tips-links/sitemap.xml
