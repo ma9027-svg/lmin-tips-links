@@ -9,8 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="오늘의 1분 꿀팁 · 꿀템 모음">
 <meta property="og:description" content="영상에서 소개한 생활 꿀템 모음 — 쿠팡 링크 바로가기">
-<meta property="og:image" content="https://ma9027-svg.github.io/1min-tips-links/assets/og-cover.jpg">
-<meta property="og:url" content="https://ma9027-svg.github.io/1min-tips-links/">
+<meta property="og:image" content="https://ma9027-svg.github.io/lmin-tips-links/assets/og-cover.jpg">
+<meta property="og:url" content="https://ma9027-svg.github.io/lmin-tips-links/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
@@ -51,6 +51,32 @@
     background:#fffdfa;border:1px dashed #e3d9cc;border-radius:14px;
     color:#7c736a;font-size:11.5px;line-height:1.55;text-align:center;
   }
+
+  /* promo banner */
+  .promo{
+    display:flex;align-items:center;gap:13px;
+    margin:0 0 16px;padding:15px 16px;
+    background:linear-gradient(135deg,#fff6ef 0%,#ffffff 62%);
+    border:1px solid #ffd9c8;border-radius:var(--radius);
+    text-decoration:none;color:inherit;
+    box-shadow:0 1px 2px rgba(30,27,24,.04),0 14px 32px -22px rgba(232,85,43,.55);
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .promo:active{transform:scale(.99);opacity:.94}
+  .promo-ic{
+    flex:none;width:46px;height:46px;border-radius:14px;
+    background:#fff;border:1px solid #ffdccd;
+    display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;
+  }
+  .promo-tx{min-width:0;flex:1}
+  .promo-tx b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+  .promo-tx small{display:block;margin-top:3px;font-size:11.5px;color:var(--ink-soft);line-height:1.45}
+  .promo-tx .new{
+    display:inline-block;margin-left:5px;vertical-align:1px;
+    font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--point);
+    padding:2px 6px;border-radius:999px;
+  }
+  .promo-go{flex:none;color:var(--point);font-size:18px;font-weight:800}
 
   /* cards */
   .list{display:flex;flex-direction:column;gap:16px}
@@ -114,6 +140,15 @@
   </header>
 
   <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+  <a class="promo" href="./heating/">
+    <span class="promo-ic">🏠</span>
+    <span class="promo-tx">
+      <b>겨울 난방비 절약 계산기<span class="new">NEW</span></b>
+      <small>설정 온도·단열 상태만 넣으면 이번 겨울 아낄 돈이 바로 나와요</small>
+    </span>
+    <span class="promo-go" aria-hidden="true">›</span>
+  </a>
 
   <main class="list" id="list" aria-live="polite">
     <noscript>

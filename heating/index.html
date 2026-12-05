@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>겨울 난방비 절약 계산기 | 오늘의 1분 꿀팁</title>
+<meta name="description" content="월 난방비와 실내 설정 온도, 외출 습관, 단열 상태만 넣으면 이번 겨울(12~3월) 아낄 수 있는 난방비를 바로 계산해 드려요. 도시가스 캐시백 안내와 단열 꿀템도 함께.">
+<meta name="theme-color" content="#faf8f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="겨울 난방비 절약 계산기 · 우리 집은 얼마나 아낄 수 있을까?">
+<meta property="og:description" content="설정 온도 1°C 낮추면 약 7% 절약. 30초 만에 우리 집 겨울 난방비 절약액을 계산해 보세요.">
+<meta property="og:image" content="https://ma9027-svg.github.io/lmin-tips-links/assets/heating-bubble-wrap.jpg">
+<meta property="og:url" content="https://ma9027-svg.github.io/lmin-tips-links/heating/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="canonical" href="https://ma9027-svg.github.io/lmin-tips-links/heating/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"겨울 난방비 절약 계산기","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","url":"https://ma9027-svg.github.io/lmin-tips-links/heating/","description":"월 난방비·설정 온도·외출 습관·단열 상태로 겨울 난방비 절약액을 계산하는 무료 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+  :root{
+    --bg:#faf8f5; --card:#ffffff; --ink:#1e1b18; --ink-soft:#6f675f; --ink-dim:#9a9188;
+    --line:#ece6de; --point:#e8552b; --point-soft:#fff1ea; --point-line:#ffd9c8;
+    --save:#0f7a55; --save-soft:#e9f6f1;
+    --btn:#221f1c; --btn-ink:#fff; --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 380px at 50% -150px, #ffe9dc 0%, rgba(255,233,220,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding:0 16px calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  a{color:inherit}
+
+  /* ---------- header ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 0}
+  .back{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:5px 2px}
+  .back:active{opacity:.6}
+  header{text-align:center;padding:14px 4px 20px}
+  .brand{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--point);
+    background:var(--point-soft);border:1px solid var(--point-line);
+    padding:6px 12px;border-radius:999px;
+  }
+  h1{margin:14px 0 8px;font-size:26px;line-height:1.28;letter-spacing:-.025em;font-weight:800}
+  .sub{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.55}
+
+  /* ---------- generic card ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 1px 2px rgba(30,27,24,.04),0 12px 30px -22px rgba(30,27,24,.30);
+    padding:20px 18px;margin-bottom:14px;
+  }
+  .card-t{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .card-sub{margin:0 0 18px;font-size:12.5px;color:var(--ink-soft)}
+
+  /* ---------- form ---------- */
+  .field{padding:16px 0;border-top:1px solid #f3eee7}
+  .field:first-of-type{border-top:0;padding-top:6px}
+  .field:last-of-type{padding-bottom:2px}
+  .flabel{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .flabel b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .flabel small{font-size:11.5px;color:var(--ink-dim)}
+
+  /* money input */
+  .money{display:flex;align-items:center;gap:8px;background:#fbf8f4;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;height:56px;transition:border-color .15s}
+  .money:focus-within{border-color:var(--point);background:#fff}
+  .money input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+    font-family:inherit;text-align:right;padding:0;
+  }
+  .money .unit{font-size:14px;font-weight:700;color:var(--ink-soft);flex:none}
+  .chips{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+  .chips button{
+    flex:1 1 0;min-width:62px;height:38px;border-radius:11px;border:1px solid var(--line);
+    background:#fff;color:#514a43;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  }
+  .chips button:active{background:#f6f1eb}
+  .chips button[aria-pressed="true"]{border-color:var(--point);background:var(--point-soft);color:var(--point)}
+
+  /* slider */
+  .temp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .temp-val{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .temp-val span{font-size:16px;font-weight:700;color:var(--ink-soft);margin-left:2px}
+  .temp-note{font-size:11.5px;font-weight:700;color:var(--save);background:var(--save-soft);padding:5px 9px;border-radius:999px;white-space:nowrap}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:34px;margin:6px 0 0;background:transparent;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#efe8df}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;
+    background:#fff;border:3px solid var(--point);box-shadow:0 2px 8px rgba(232,85,43,.30);margin-top:-10px;
+  }
+  input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:#efe8df}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--point)}
+  .scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-dim);margin-top:-4px;padding:0 3px}
+
+  /* segmented */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .seg label{position:relative;display:block}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .seg span{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:62px;padding:8px 4px;border:1.5px solid var(--line);border-radius:13px;background:#fff;
+    font-size:12.5px;font-weight:700;text-align:center;line-height:1.25;color:#4a443e;
+    transition:border-color .12s, background .12s, color .12s;
+  }
+  .seg span i{font-style:normal;font-size:16px;line-height:1}
+  .seg input:checked + span{border-color:var(--point);background:var(--point-soft);color:#c8431f}
+  .seg input:focus-visible + span{outline:2px solid var(--point);outline-offset:2px}
+  .hint{margin:9px 2px 0;font-size:11.5px;line-height:1.5;color:var(--ink-soft);min-height:17px}
+
+  /* ---------- result ---------- */
+  .result{
+    background:linear-gradient(180deg,#fffdfb 0%,#fff 46%);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 18px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(30,27,24,.04),0 18px 40px -26px rgba(232,85,43,.45);
+  }
+  .rlabel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .rlabel b{font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft)}
+  .pct{font-size:11.5px;font-weight:800;color:var(--save);background:var(--save-soft);padding:4px 9px;border-radius:999px}
+  .big{display:flex;align-items:baseline;gap:5px;color:var(--save)}
+  .big strong{font-size:40px;font-weight:850;letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .big em{font-size:17px;font-weight:800;font-style:normal}
+  .big-sub{margin:8px 0 0;font-size:13.5px;color:var(--ink-soft)}
+  .big-sub b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* before / after bar */
+  .bars{margin:18px 0 4px;padding-top:16px;border-top:1px dashed #eee4da}
+  .bar-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:11.5px}
+  .bar-row .nm{width:64px;flex:none;color:var(--ink-soft);font-weight:700}
+  .bar-track{flex:1;height:22px;border-radius:8px;background:#f5f0ea;overflow:hidden}
+  .bar-fill{height:100%;border-radius:8px;transition:width .45s cubic-bezier(.22,.7,.2,1)}
+  .bar-fill.now{background:#dcd4ca}
+  .bar-fill.after{background:linear-gradient(90deg,#2ea97d,#0f7a55)}
+  .bar-row .won{width:82px;flex:none;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .bar-row .won.dim{color:var(--ink-dim);font-weight:700}
+
+  /* breakdown */
+  .brk{margin:16px 0 0;padding:0;list-style:none}
+  .brk li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f5f0ea;font-size:12.5px}
+  .brk li:first-child{border-top:0}
+  .brk .ic{width:22px;flex:none;text-align:center}
+  .brk .nm{flex:1;color:#4a443e;font-weight:600}
+  .brk .pt{font-size:11px;color:var(--ink-dim);font-weight:700;margin-right:2px}
+  .brk .am{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .brk .am.zero{color:var(--ink-dim);font-weight:700}
+  .hint-note{margin:12px 0 0;font-size:11.5px;line-height:1.55;color:#8b8178;background:#fbf8f4;border-radius:11px;padding:10px 12px}
+
+  .actions{display:flex;gap:8px;margin-top:16px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;flex:1;
+    min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--btn);
+    background:var(--btn);color:var(--btn-ink);font-size:14.5px;font-weight:800;
+    font-family:inherit;letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+    transition:transform .12s, opacity .12s;
+  }
+  .btn:active{transform:scale(.985);opacity:.9}
+  .btn.ghost{background:#fff;border-color:var(--line);color:#3d3731}
+
+  /* ---------- prescription ---------- */
+  .rx{display:flex;flex-direction:column;gap:10px}
+  .rx-item{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffdfb}
+  .rx-n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--point);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .rx-h{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .rx-b{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
+  .rx-m{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--save);background:var(--save-soft);padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+  /* ---------- cashback ---------- */
+  .cash{background:linear-gradient(160deg,#eef7f3 0%,#ffffff 62%);border-color:#dcece4}
+  .cash .cash-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15.5px;font-weight:800}
+  .cash p{margin:0 0 10px;font-size:12.5px;line-height:1.65;color:#4b5b53}
+  .cash ul{margin:0 0 14px;padding-left:17px;font-size:12.5px;line-height:1.75;color:#4b5b53}
+  .cash a.go{
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    border-radius:13px;background:#0f7a55;color:#fff;text-decoration:none;
+    font-size:14px;font-weight:800;letter-spacing:-.01em;
+  }
+  .cash a.go:active{opacity:.9}
+  .cash .src{margin:10px 0 0;font-size:11px;color:#7e8d85}
+
+  /* ---------- ad slot ---------- */
+  .ad-slot{
+    display:flex;align-items:center;justify-content:center;
+    min-height:110px;margin:0 0 14px;border:1px dashed #ded5c9;border-radius:16px;
+    background:#fffdfa;color:#b4a99c;font-size:11px;letter-spacing:.02em;
+  }
+
+  /* ---------- items ---------- */
+  .items{display:flex;flex-direction:column;gap:11px}
+  .item{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;align-items:center}
+  .item:active{background:#fbf8f4}
+  .item .th{width:84px;height:84px;flex:none;border-radius:12px;overflow:hidden;background:#f4f0ea}
+  .item .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .item .tx{min-width:0;flex:1}
+  .item .tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--point);background:var(--point-soft);border-radius:999px;padding:2px 7px;margin-bottom:5px}
+  .item .nm{margin:0;font-size:13.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item .sp{margin:5px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.45}
+  .item .pr{margin:6px 0 0;display:flex;align-items:baseline;gap:5px}
+  .item .pr b{font-size:15px;font-weight:850;color:var(--point);letter-spacing:-.02em}
+  .item .pr s{font-size:11px;color:var(--ink-dim)}
+  .item .go{font-size:11.5px;font-weight:800;color:#3d3731;background:#f6f1eb;border-radius:9px;padding:7px 9px;white-space:nowrap}
+
+  /* disclosure */
+  .disclosure{
+    margin:0 0 12px;padding:10px 13px;background:#fffdfa;border:1px dashed #e3d9cc;border-radius:13px;
+    color:#7c736a;font-size:11px;line-height:1.55;
+  }
+
+  /* ---------- footer ---------- */
+  footer{margin:26px 0 0;text-align:center}
+  .channels{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .ch{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#4a443e;text-decoration:none;font-size:12px;font-weight:600}
+  .fine{margin:0;font-size:11px;line-height:1.7;color:#9a9188}
+  .fine p{margin:0 0 4px}
+  .more{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--point);text-decoration:none}
+
+  /* ---------- sticky bar ---------- */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,253,251,.92);backdrop-filter:blur(12px);
+    border-top:1px solid #ece4da;
+  }
+  .sticky-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .sticky-txt{flex:1;min-width:0;line-height:1.25}
+  .sticky-txt small{display:block;font-size:10.5px;color:var(--ink-dim);font-weight:700;letter-spacing:.02em}
+  .sticky-txt b{font-size:16.5px;font-weight:850;color:var(--save);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .sticky button{
+    flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--btn);
+    background:var(--btn);color:#fff;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;
+  }
+  .sticky button:active{opacity:.88}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+    background:rgba(30,27,24,.94);color:#fff;font-size:12.5px;font-weight:700;
+    padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:30;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  details.basis{margin-top:12px;font-size:11.5px;color:#8b8178}
+  details.basis summary{cursor:pointer;font-weight:700;color:#6f675f;padding:4px 0}
+  details.basis ul{margin:6px 0 0;padding-left:16px;line-height:1.7}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="../">← 꿀템 모음</a>
+    <span style="font-size:11.5px;color:#b3a99e">무료 · 설치 없음</span>
+  </div>
+
+  <header>
+    <span class="brand">🏠 겨울 난방비 절약 계산기</span>
+    <h1>우리 집 난방비,<br>이번 겨울 얼마나 아낄 수 있을까?</h1>
+    <p class="sub">아래 4가지만 넣으면 30초 만에 계산돼요.<br>설정 온도 1°C만 낮춰도 난방 에너지의 약 7%가 줄어요.</p>
+  </header>
+
+  <!-- ================= 입력 ================= -->
+  <section class="card" aria-labelledby="form-t">
+    <h2 class="card-t" id="form-t">🧾 내 집 조건 입력</h2>
+    <p class="card-sub">값을 바꾸면 결과가 바로 다시 계산돼요.</p>
+
+    <div class="field">
+      <div class="flabel"><b>월 평균 난방비</b><small>도시가스 요금 기준</small></div>
+      <div class="money">
+        <input id="bill" type="text" inputmode="numeric" autocomplete="off" value="100,000" aria-label="월 평균 난방비(원)">
+        <span class="unit">원</span>
+      </div>
+      <div class="chips" id="billChips">
+        <button type="button" data-bill="50000">5만원</button>
+        <button type="button" data-bill="100000">10만원</button>
+        <button type="button" data-bill="150000">15만원</button>
+        <button type="button" data-bill="200000">20만원</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="flabel"><b>현재 실내 설정 온도</b><small>보일러·온도조절기 기준</small></div>
+      <div class="temp-top">
+        <div class="temp-val" id="tempVal">23<span>°C</span></div>
+        <span class="temp-note" id="tempNote">적정 20°C</span>
+      </div>
+      <input type="range" id="temp" min="18" max="26" step="1" value="23" aria-label="현재 실내 설정 온도">
+      <div class="scale"><span>18°C</span><span>20°C</span><span>23°C</span><span>26°C</span></div>
+    </div>
+
+    <div class="field">
+      <div class="flabel"><b>외출할 때 보일러</b><small>집을 비울 때 습관</small></div>
+      <div class="seg" id="habitSeg" role="radiogroup" aria-label="외출 시 보일러 습관">
+        <label><input type="radio" name="habit" value="off"><span><i>🔌</i>완전 끔</span></label>
+        <label><input type="radio" name="habit" value="away" checked><span><i>⏱️</i>외출모드</span></label>
+        <label><input type="radio" name="habit" value="on"><span><i>🔥</i>계속 켬</span></label>
+      </div>
+      <p class="hint" id="habitHint"></p>
+    </div>
+
+    <div class="field">
+      <div class="flabel"><b>창문·문풍지 단열</b><small>지금 상태 그대로</small></div>
+      <div class="seg" id="insulSeg" role="radiogroup" aria-label="창문·문풍지 단열 상태">
+        <label><input type="radio" name="insul" value="good"><span><i>🪟</i>잘 되어 있음</span></label>
+        <label><input type="radio" name="insul" value="some" checked><span><i>🌬️</i>일부만</span></label>
+        <label><input type="radio" name="insul" value="none"><span><i>❄️</i>거의 없음</span></label>
+      </div>
+      <p class="hint" id="insulHint"></p>
+    </div>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section class="result" id="result" aria-labelledby="res-t">
+    <div class="rlabel">
+      <b id="res-t">이번 겨울 예상 절약액</b>
+      <span class="pct" id="pct">−0%</span>
+    </div>
+
+    <div class="big"><strong id="monthSave">0</strong><em>원 / 월</em></div>
+    <p class="big-sub">겨울 12~3월 4개월이면 <b id="winterSave">0원</b> 아낄 수 있어요</p>
+
+    <div class="bars">
+      <div class="bar-row">
+        <span class="nm">지금 습관</span>
+        <span class="bar-track"><span class="bar-fill now" id="barNow" style="width:100%"></span></span>
+        <span class="won dim" id="winterNow">0원</span>
+      </div>
+      <div class="bar-row">
+        <span class="nm">실천하면</span>
+        <span class="bar-track"><span class="bar-fill after" id="barAfter" style="width:100%"></span></span>
+        <span class="won" id="winterAfter">0원</span>
+      </div>
+    </div>
+
+    <ul class="brk" id="brk">
+      <li><span class="ic">🌡️</span><span class="nm">설정 온도</span><span class="pt">0%p</span><span class="am">0원</span></li>
+      <li><span class="ic">🚪</span><span class="nm">외출 습관</span><span class="pt">0%p</span><span class="am">0원</span></li>
+      <li><span class="ic">🪟</span><span class="nm">단열 보강</span><span class="pt">0%p</span><span class="am">0원</span></li>
+    </ul>
+
+    <p class="hint-note" id="capNote" hidden></p>
+
+    <div class="actions">
+      <button class="btn" id="copyBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+        결과 요약 복사
+      </button>
+      <a class="btn ghost" href="#items">단열 꿀템 보기</a>
+    </div>
+
+    <details class="basis">
+      <summary>계산 기준 보기</summary>
+      <ul>
+        <li>실내 적정온도 20°C, 설정 온도를 1°C 낮추면 난방 에너지 약 7% 절약 — 한국에너지공단 권장 기준</li>
+        <li>외출 습관: 계속 켬 → 외출모드 약 8%, 외출모드 → 완전 끔 약 3% 절감 가정</li>
+        <li>단열: 일부 보강 5%, 거의 없음 10% 절감 가정(창문 단열 시 2~3°C 보온 효과)</li>
+        <li>절감률은 최대 40%까지만 반영해요</li>
+        <li>실제 난방비는 주택 구조·면적·외기온도·요금제에 따라 달라지는 추정치예요</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ================= 처방 ================= -->
+  <section class="card" aria-labelledby="rx-t">
+    <h2 class="card-t" id="rx-t">💡 내 집 맞춤 3가지 행동</h2>
+    <p class="card-sub">오늘부터 바로 할 수 있는 것만 골랐어요.</p>
+    <div class="rx" id="rx"></div>
+  </section>
+
+  <!-- ================= 캐시백 ================= -->
+  <section class="card cash" aria-labelledby="cash-t">
+    <h2 class="cash-h" id="cash-t">💵 아끼면 돌려받는 도시가스 캐시백</h2>
+    <p>작년 같은 기간보다 가스를 덜 쓰면, 절감률에 따라 캐시백을 받을 수 있어요. 여기서 아낀 금액에 <b>캐시백까지 더해지면</b> 체감 절약은 더 커져요.</p>
+    <ul>
+      <li>26년 동절기 시행: 2026년 12월 ~ 2027년 3월</li>
+      <li>신청은 2027년 3월까지 (기존 가입자는 자동 가입)</li>
+      <li>중앙난방 세대는 관리사무소를 통해 단체 가입</li>
+    </ul>
+    <a class="go" href="https://k-gascashback.or.kr/" target="_blank" rel="noopener noreferrer">
+      도시가스 캐시백 신청하러 가기
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="src">출처: 도시가스절약캐시백(k-gascashback.or.kr) 26년 동절기 시행 공지(2026.12.01)</p>
+  </section>
+
+  <!--
+    ▼ 애드센스 광고 영역 ▼
+    애드센스 승인 후 아래 <template> 안의 코드를 복사해, 바로 아래 광고 영역 div 를 지우고 붙여넣으세요.
+    (ca-pub-XXXXXXXXXXXXXXXX 와 data-ad-slot 값만 본인 것으로 바꾸면 됩니다. 지금은 렌더링되지 않습니다.)
+  -->
+  <template id="adsense-sample">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="0000000000"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </template>
+  <div class="ad-slot" aria-hidden="true">광고 영역</div>
+
+  <!-- ================= 꿀템 ================= -->
+  <section class="card" id="items" aria-labelledby="items-t">
+    <h2 class="card-t" id="items-t">🛒 단열·방한 꿀템 3종</h2>
+    <p class="card-sub">위 처방에 쓴 순서 그대로 골랐어요. 3만 원 안쪽으로 창문·문틈을 막을 수 있어요.</p>
+
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="items">
+      <a class="item" href="https://link.coupang.com/a/jeuUOlA5pA" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="th"><img src="../assets/heating-bubble-wrap.jpg" alt="탐사 국내생산 3중 단열뽁뽁이" width="84" height="84" loading="lazy" decoding="async"></span>
+        <span class="tx">
+          <span class="tag">① 창문 단열</span>
+          <p class="nm">탐사 국내생산 3중 단열뽁뽁이 에어캡 무지, 1개</p>
+          <p class="sp">3중 단열 에어캡 · 가위로 잘라 붙이면 끝</p>
+          <span class="pr"><b>8,890원</b><s>10,900원</s></span>
+        </span>
+        <span class="go">보기</span>
+      </a>
+
+      <a class="item" href="https://link.coupang.com/a/jeuV7ZPm8a" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="th"><img src="../assets/heating-door-seal.png" alt="오공 우레탄 문풍지" width="84" height="84" loading="lazy" decoding="async"></span>
+        <span class="tx">
+          <span class="tag">② 문틈 외풍차단</span>
+          <p class="nm">오공 우레탄 문풍지 10mm x 20mm x 5m, 4개</p>
+          <p class="sp">5m 4개 · 창문·현관문 문틈에 붙이기</p>
+          <span class="pr"><b>5,000원</b><s>11,980원</s></span>
+        </span>
+        <span class="go">보기</span>
+      </a>
+
+      <a class="item" href="https://link.coupang.com/a/jeuXm5STU4" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="th"><img src="../assets/heating-curtain.png" alt="코멧 방한 사각 누빔 커튼" width="84" height="84" loading="lazy" decoding="async"></span>
+        <span class="tx">
+          <span class="tag">③ 밤 보온 커튼</span>
+          <p class="nm">코멧 방한 사각 누빔 커튼 (커튼핀 12개 포함)</p>
+          <p class="sp">누빔 사각 커튼 · 커튼핀 12개 포함</p>
+          <span class="pr"><b>15,590원</b><s>32,900원</s></span>
+        </span>
+        <span class="go">보기</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="channels" aria-label="채널 바로가기">
+      <a class="ch" href="https://www.youtube.com/@오늘의1분꿀팁-r2g" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg>
+        유튜브
+      </a>
+      <a class="ch" href="https://www.instagram.com/qlehd0404" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+        인스타그램
+      </a>
+      <a class="ch" href="https://www.tiktok.com/@user4465554534742" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.2a2.6 2.6 0 1 1-2-2.5V9.5a5.7 5.7 0 1 0 5.1 5.6V8.9a6.6 6.6 0 0 0 3.9 1.3V7.1a3.6 3.6 0 0 1-3.9-3.5V2z"/></svg>
+        틱톡
+      </a>
+    </nav>
+    <div class="fine">
+      <p class="foot-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p>가격·혜택은 소개한 시점 기준이며, 판매처 사정에 따라 달라질 수 있어요.</p>
+      <p>계산 결과는 공개된 절감률 지침을 바탕으로 한 추정치이며, 실제 요금과 다를 수 있어요.</p>
+      <p>© 오늘의 1분 꿀팁</p>
+    </div>
+    <a class="more" href="../">오늘의 1분 꿀팁 꿀템 모음 전체 보기 →</a>
+  </footer>
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="sticky-txt">
+      <small>이번 겨울 절약 예상</small>
+      <b id="stickyWon">0원</b>
+    </div>
+    <button type="button" id="stickyCopy">요약 복사</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 기준값 ---------- */
+  var BASE_TEMP = 20;        // 적정 실내온도
+  var PCT_PER_DEG = 7;       // 1°C당 절감률(%p)
+  var MAX_TEMP_PCT = 24;     // 온도 항목 상한
+  var CAP = 40;              // 전체 절감률 상한
+  var WINTER_MONTHS = 4;     // 12~3월
+
+  var HABIT = {
+    off:  { label: '완전 끔',   pct: 0,
+            hint: '외출할 때마다 보일러를 끄는 습관이에요. 아낄 몫은 이미 다 아끼고 있어요.',
+            rxTitle: '외출 습관은 이미 최고예요 👏',
+            rxBody: '다만 1~2시간 짧은 외출까지 껐다 켜면 다시 데우는 에너지가 더 들 수 있어요. 짧게 나갈 땐 외출모드로 두는 편이 이득이에요.' },
+    away: { label: '외출모드', pct: 3,
+            hint: '외출모드는 실내 온도를 낮춰 난방을 줄여요. 반나절 이상 비울 땐 완전히 꺼도 좋아요.',
+            rxTitle: '3시간 넘는 외출엔 완전히 끄기',
+            rxBody: '외출모드도 좋지만 반나절 집을 비우면 완전히 끄는 쪽이 더 아껴요. 귀가 30분 전 예약 켜기를 쓰면 돌아왔을 때 따뜻해요.' },
+    on:   { label: '계속 켬',   pct: 8,
+            hint: '집을 비워도 계속 켜 두는 습관이에요. 외출모드로만 바꿔도 절약 폭이 가장 커요.',
+            rxTitle: '외출 2시간 이상이면 ‘외출모드’로',
+            rxBody: '외출모드는 난방을 줄이고 귀가 전에 다시 데워 줘요. 하루 4시간 외출을 기준으로 계산했어요. 한 번만 바꿔도 차이가 크게 나요.' }
+  };
+
+  var INSUL = {
+    good: { label: '잘 되어 있음', pct: 0,
+            hint: '이중창이거나 뽁뽁이·문풍지까지 해 둔 상태예요.',
+            rxTitle: '해 진 뒤엔 커튼을 닫아 두기',
+            rxBody: '단열이 좋아도 밤에는 두꺼운 커튼·방한 커튼을 닫으면 창으로 새는 냉기를 한 번 더 막아 줘요. 해가 드는 낮에는 열어 두면 난방비가 내려가요.' },
+    some: { label: '일부만',       pct: 5,
+            hint: '문풍지나 뽁뽁이를 일부만 해 둔 상태예요.',
+            rxTitle: '창문 뽁뽁이 + 문풍지로 보온 2~3°C',
+            rxBody: '창으로 빠져나가는 열을 막으면 실내가 2~3°C 더 따뜻하게 느껴져요. 설정 온도를 1~2°C 낮춘 것과 비슷한 효과라, 먼저 손대면 가장 남는 장사예요.' },
+    none: { label: '거의 없음',    pct: 10,
+            hint: '뽁뽁이·문풍지 없이 창문 그대로인 상태예요.',
+            rxTitle: '뽁뽁이·문풍지부터 붙이기',
+            rxBody: '단열이 비어 있으면 열이 가장 많이 새는 곳이 창문이에요. 2~3만 원 재료로 보온 2~3°C 효과를 볼 수 있고, 결로·곰팡이 예방에도 도움이 돼요.' }
+  };
+
+  var state = { bill: 100000, temp: 23, habit: 'away', insul: 'some' };
+
+  /* ---------- helpers ---------- */
+  function num(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return num(n) + '원'; }
+  function wonShort(n) {
+    if (n >= 10000) {
+      var man = n / 10000;
+      return (man >= 10 ? Math.round(man) : Math.round(man * 10) / 10) + '만원';
+    }
+    return num(n) + '원';
+  }
+  function pctText(p) {
+    var v = Math.round(p * 10) / 10;
+    return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + '%p';
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 계산 ---------- */
+  function calc() {
+    var bill = state.bill;
+    var tempPct = state.temp > BASE_TEMP
+      ? Math.min((state.temp - BASE_TEMP) * PCT_PER_DEG, MAX_TEMP_PCT)
+      : 0;
+    var habitPct = HABIT[state.habit].pct;
+    var insulPct = INSUL[state.insul].pct;
+
+    var raw = tempPct + habitPct + insulPct;
+    var total = Math.min(raw, CAP);
+    var capped = raw > CAP;
+    var k = raw > 0 ? total / raw : 0;
+
+    var amtTemp  = bill * tempPct  * k / 100;
+    var amtHabit = bill * habitPct * k / 100;
+    var amtInsul = bill * insulPct * k / 100;
+
+    var monthly = Math.round(bill * total / 100 / 10) * 10;
+    var winter  = monthly * WINTER_MONTHS;
+    var winterNow = Math.round(bill * WINTER_MONTHS);
+
+    return {
+      bill: bill, tempPct: tempPct * k, habitPct: habitPct * k, insulPct: insulPct * k,
+      total: total, capped: capped,
+      amtTemp: Math.round(amtTemp / 10) * 10,
+      amtHabit: Math.round(amtHabit / 10) * 10,
+      amtInsul: Math.round(amtInsul / 10) * 10,
+      monthly: monthly, winter: winter, winterNow: winterNow,
+      winterAfter: winterNow - winter
+    };
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var r = calc();
+
+    $('pct').textContent = r.total > 0 ? '−' + (Math.round(r.total * 10) / 10) + '%' : '0%';
+    $('monthSave').textContent = num(r.monthly);
+    $('winterSave').textContent = won(r.winter);
+    $('winterNow').textContent = wonShort(r.winterNow);
+    $('winterAfter').textContent = wonShort(r.winterAfter);
+    $('barNow').style.width = '100%';
+    $('barAfter').style.width = Math.max(6, 100 - r.total) + '%';
+    $('stickyWon').textContent = '월 ' + won(r.monthly);
+
+    var rows = $('brk').children;
+    setRow(rows[0], r.amtTemp, r.tempPct);
+    setRow(rows[1], r.amtHabit, r.habitPct);
+    setRow(rows[2], r.amtInsul, r.insulPct);
+
+    var capNote = $('capNote');
+    if (r.total <= 0) {
+      capNote.hidden = false;
+      capNote.textContent = '이미 아주 잘 아끼고 있어요! 설정 온도·외출 습관·단열 모두 좋은 상태예요. 아래 꿀팁으로 체감 온도만 더 올려 보세요.';
+    } else if (r.capped) {
+      capNote.hidden = false;
+      capNote.textContent = '아낄 수 있는 폭이 커서 절감률은 최대 40%까지만 반영했어요. 실제로는 이것보다 조금 더 아낄 수도 있어요.';
+    } else {
+      capNote.hidden = true;
+    }
+
+    renderRx(r);
+  }
+
+  function setRow(li, amount, pct) {
+    li.querySelector('.pt').textContent = pct > 0 ? pctText(pct) : '—';
+    var am = li.querySelector('.am');
+    am.textContent = amount > 0 ? '−' + won(amount) : '0원';
+    am.className = 'am' + (amount > 0 ? '' : ' zero');
+  }
+
+  function renderRx(r) {
+    var list = [];
+    var t = state.temp;
+
+    /* 1. 온도 */
+    if (t > BASE_TEMP) {
+      list.push({
+        icon: '🌡️',
+        title: '설정 온도를 ' + t + '°C → 20°C로',
+        body: '한 칸만 낮춰도 난방 에너지의 약 7%가 줄어요. 실내 적정온도는 20°C이고, 1~2°C 차이는 생각보다 잘 느껴지지 않아요.',
+        money: r.amtTemp > 0 ? '월 약 ' + won(r.amtTemp) + ' 절약' : ''
+      });
+    } else if (t === BASE_TEMP) {
+      list.push({
+        icon: '🌡️',
+        title: '20°C, 딱 적정 온도예요',
+        body: '더 낮추면 건강과 결로에 좋지 않아요. 대신 잘 때는 전기요·핫팩으로 국소 보온을 하면 온도를 올리지 않고도 훨씬 따뜻하게 잘 수 있어요.',
+        money: ''
+      });
+    } else {
+      list.push({
+        icon: '🌡️',
+        title: t + '°C는 적정보다 낮아요',
+        body: '20°C 아래로 내리면 감기·결로 위험이 커져요. 온도를 올리는 대신 문풍지·뽁뽁이로 보온을 채우면 같은 난방비로 더 따뜻해져요.',
+        money: ''
+      });
+    }
+
+    /* 2. 외출 습관 */
+    var h = HABIT[state.habit];
+    list.push({
+      icon: '🚪',
+      title: h.rxTitle,
+      body: h.rxBody,
+      money: r.amtHabit > 0 ? '월 약 ' + won(r.amtHabit) + ' 절약' : ''
+    });
+
+    /* 3. 단열 */
+    var s = INSUL[state.insul];
+    list.push({
+      icon: '🪟',
+      title: s.rxTitle,
+      body: s.rxBody,
+      money: r.amtInsul > 0 ? '월 약 ' + won(r.amtInsul) + ' 절약' : ''
+    });
+
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      html += '<div class="rx-item">' +
+        '<span class="rx-n">' + (i + 1) + '</span>' +
+        '<div>' +
+          '<h3 class="rx-h">' + it.icon + ' ' + esc(it.title) + '</h3>' +
+          '<p class="rx-b">' + esc(it.body) + '</p>' +
+          (it.money ? '<span class="rx-m">' + esc(it.money) + '</span>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    $('rx').innerHTML = html;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- 입력 처리 ---------- */
+  function parseBill(v) {
+    var d = String(v).replace(/[^0-9]/g, '');
+    if (!d) return 0;
+    var n = parseInt(d, 10);
+    return Math.min(Math.max(n, 0), 5000000);
+  }
+
+  function setBill(n, fromInput) {
+    state.bill = n;
+    if (!fromInput) $('bill').value = n ? num(n) : '';
+    var chips = $('billChips').querySelectorAll('button');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', String(parseInt(chips[i].dataset.bill, 10) === n));
+    }
+    render();
+  }
+
+  $('bill').addEventListener('input', function (e) {
+    var n = parseBill(e.target.value);
+    e.target.value = n ? num(n) : '';
+    setBill(n, true);
+  });
+  $('bill').addEventListener('blur', function () {
+    if (!state.bill) setBill(100000);
+    else setBill(state.bill);
+  });
+
+  $('billChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    setBill(parseInt(b.dataset.bill, 10));
+  });
+
+  $('temp').addEventListener('input', function (e) {
+    state.temp = parseInt(e.target.value, 10);
+    $('tempVal').innerHTML = state.temp + '<span>°C</span>';
+    var note = $('tempNote');
+    if (state.temp > BASE_TEMP) {
+      note.textContent = '적정보다 ' + (state.temp - BASE_TEMP) + '°C 높음';
+      note.style.color = '#c8431f';
+      note.style.background = '#fff1ea';
+    } else if (state.temp === BASE_TEMP) {
+      note.textContent = '적정 20°C';
+      note.style.color = 'var(--save)';
+      note.style.background = 'var(--save-soft)';
+    } else {
+      note.textContent = '적정보다 낮음';
+      note.style.color = '#8b8178';
+      note.style.background = '#f2ece5';
+    }
+    render();
+  });
+
+  document.querySelectorAll('input[name="habit"]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      state.habit = el.value;
+      $('habitHint').textContent = HABIT[el.value].hint;
+      render();
+    });
+  });
+
+  document.querySelectorAll('input[name="insul"]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      state.insul = el.value;
+      $('insulHint').textContent = INSUL[el.value].hint;
+      render();
+    });
+  });
+
+  /* ---------- 요약 복사 ---------- */
+  function summaryText() {
+    var r = calc();
+    var tempLine = state.temp > BASE_TEMP
+      ? '20°C로 낮추기 (' + (state.temp - BASE_TEMP) + '°C ↓)'
+      : (state.temp === BASE_TEMP ? '이미 적정 20°C' : state.temp + '°C (적정보다 낮음)');
+
+    var parts = [];
+    if (r.amtTemp > 0)  parts.push('온도 ' + won(r.amtTemp));
+    if (r.amtHabit > 0) parts.push('외출습관 ' + won(r.amtHabit));
+    if (r.amtInsul > 0) parts.push('단열 ' + won(r.amtInsul));
+
+    var lines = [
+      '🏠 겨울 난방비 절약 계산 결과',
+      '',
+      '· 월 평균 난방비: ' + won(state.bill),
+      '· 설정 온도: ' + state.temp + '°C → ' + tempLine,
+      '· 외출 습관: ' + HABIT[state.habit].label,
+      '· 단열 상태: ' + INSUL[state.insul].label,
+      '',
+      '예상 절약액: 월 ' + won(r.monthly) + ' / 겨울(12~3월) ' + won(r.winter),
+      '적용 후 겨울 난방비: ' + won(r.winterAfter) + ' (약 ' + (Math.round(r.total * 10) / 10) + '% 절감)'
+    ];
+    if (parts.length) lines.push('내역: ' + parts.join(' · '));
+    if (r.capped) lines.push('(절감률은 최대 40%까지만 반영)');
+    lines.push('', '계산기: https://ma9027-svg.github.io/lmin-tips-links/heating/');
+    return lines.join('\n');
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 1900);
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $('copyBtn').addEventListener('click', function () {
+    copyText(summaryText(), function () { toast('결과를 복사했어요 ✓'); });
+  });
+  $('stickyCopy').addEventListener('click', function () {
+    copyText(summaryText(), function () { toast('결과를 복사했어요 ✓'); });
+  });
+
+  /* ---------- 시작 ---------- */
+  $('habitHint').textContent = HABIT[state.habit].hint;
+  $('insulHint').textContent = INSUL[state.insul].hint;
+  setBill(state.bill);
+})();
+</script>
+</body>
+</html>
