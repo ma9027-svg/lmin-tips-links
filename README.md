@@ -10,9 +10,10 @@ index.html      화면 (items.json을 읽어 카드를 그림)
 items.json      꿀템 목록 — 여기만 고치면 됩니다
 assets/         상품 이미지, 파비콘, OG 이미지
 heating/        겨울 난방비 절약 계산기 (단일 HTML, 외부 라이브러리 없음)
+heating/guide/  계산기 사용법·절약 3가지·꿀템 안내 글 (검색 유입용)
 margin/         셀러 마진·수수료 계산기 (단일 HTML, 외부 라이브러리 없음)
 robots.txt      검색 로봇 허용 + sitemap 위치 안내
-sitemap.xml     검색엔진에 알릴 페이지 목록 (메인·/margin/·/heating/)
+sitemap.xml     검색엔진에 알릴 페이지 목록 (메인·/margin/·/heating/·/heating/guide/)
 ```
 
 ## 검색 노출(SEO)
@@ -31,6 +32,12 @@ https://ma9027-svg.github.io/lmin-tips-links/heating/ — 쇼츠에서 유입을
 - 겨울 4개월(12~3월) 절약액은 월 절약액 × 4로 계산합니다.
 - 하단 광고 영역은 `<template id="adsense-sample">`의 코드를 `div.ad-slot` 자리에 붙이면 됩니다(승인 후).
 - 추천 꿀템 3종의 링크·가격은 `heating/index.html`의 `.items` 블록에 직접 적혀 있습니다. 가격이 바뀌면 그 부분만 수정하세요.
+
+## 난방비 절약 가이드 (`/heating/guide/`)
+
+https://ma9027-svg.github.io/lmin-tips-links/heating/guide/ — 검색 유입용 긴 글(Article + FAQ 구조화 데이터)입니다.
+네이버 블로그에 쓰려던 원고(`work/blog/heating-post.md`)를 웹용으로 다시 쓴 것으로, 계산기로 연결되는 CTA와 꿀템 3종 링크가 들어 있습니다.
+OG 이미지는 `assets/heating-guide-og.png`(1200×630)이고, 본문 계산 결과 예시는 `assets/heating-guide-calc.jpg`입니다.
 
 ## 셀러 마진·수수료 계산기 (`/margin/`)
 
