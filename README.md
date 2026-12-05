@@ -10,7 +10,15 @@ index.html      화면 (items.json을 읽어 카드를 그림)
 items.json      꿀템 목록 — 여기만 고치면 됩니다
 assets/         상품 이미지, 파비콘, OG 이미지
 heating/        겨울 난방비 절약 계산기 (단일 HTML, 외부 라이브러리 없음)
+robots.txt      검색 로봇 허용 + sitemap 위치 안내
+sitemap.xml     검색엔진에 알릴 페이지 목록 (메인·/heating/)
 ```
+
+## 검색 노출(SEO)
+
+- 두 페이지 headline에 title·description·keywords·canonical·OG·Twitter 카드와 JSON-LD 구조화 데이터가 들어 있습니다.
+- 새 페이지를 추가하면 `sitemap.xml`에 `<url>`을 추가하고 해당 `<lastmod>`를 갱신하세요. 메인·계산기 내용을 고칠 때도 `lastmod`를 바꿔 주면 됩니다.
+- 사이트맵 제출은 Google Search Console과 네이버 서치어드바이저에서 `sitemap.xml` 주소를 등록하면 됩니다.
 
 ## 겨울 난방비 절약 계산기 (`/heating/`)
 
