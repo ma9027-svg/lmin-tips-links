@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "items": [
+    {
+      "id": "speedy-handwarmer",
+      "badge": "12월 겨울 꿀템 #2",
+      "title": "스피디 양면발열 손난로 겸 보조배터리 5200mAh",
+      "price": "8,400원",
+      "note": "71% 할인 · 5200mAh · 양면 발열 · 색상 5가지",
+      "image": "assets/speedy-handwarmer.jpg",
+      "url": "https://link.coupang.com/a/jf2PAVKbro",
+      "added": "2026-12-06",
+      "active": true
+    },
     {
       "id": "ylians-ym15",
       "badge": "12월 겨울 꿀템 #1",
