@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "items": [
+    {
+      "id": "comet-condensation-tape",
+      "badge": "12월 겨울 꿀템 #3",
+      "title": "코멧 결로방지 물흡수 테이프 10cm x 5m",
+      "price": "10,640원",
+      "note": "38% 할인 · 창틀 물 고이는 라인에 부착 · 두께 3~4mm",
+      "image": "assets/comet-condensation-tape.jpg",
+      "url": "https://link.coupang.com/a/jjmCYEwFgG",
+      "added": "2026-12-08",
+      "active": true
+    },
     {
       "id": "speedy-handwarmer",
       "badge": "12월 겨울 꿀템 #2",
