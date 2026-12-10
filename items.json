@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "items": [
+    {
+      "id": "haruon-hotpack-40",
+      "badge": "12/10 핫딜 [01]",
+      "title": "하루온 추위잡는 군인 해병 포켓용 핫팩 100g 40개",
+      "price": "11,860원",
+      "note": "50% 할인 · 개당 296원 · 정가 24,000원",
+      "image": "assets/haruon-hotpack-40.jpg",
+      "url": "https://link.coupang.com/a/jmb36ioht6",
+      "added": "2026-12-10",
+      "active": true
+    },
+    {
+      "id": "woody-neckwarmer-1plus1",
+      "badge": "12/10 핫딜 [02]",
+      "title": "[1+1] 우디우디 프리미엄 기모 방한 넥워머",
+      "price": "17,900원",
+      "note": "70% 할인 · 개당 8,950원 · 에어메쉬로 숨쉬기 편함",
+      "image": "assets/woody-neckwarmer-1plus1.jpg",
+      "url": "https://link.coupang.com/a/jmb6EyEoCW",
+      "added": "2026-12-10",
+      "active": true
+    },
+    {
+      "id": "pidgeon-softener-2p3l-6",
+      "badge": "12/10 핫딜 [03]",
+      "title": "피죤 레귤러 섬유유연제 핑크로즈 리필 2.3L 6개",
+      "price": "18,180원",
+      "note": "40% 할인 · 통당 3,030원 · 정가 30,600원",
+      "image": "assets/pidgeon-softener-2p3l-6.jpg",
+      "url": "https://link.coupang.com/a/jmb00thrlA",
+      "added": "2026-12-10",
+      "active": true
+    },
     {
       "id": "comet-condensation-tape",
       "badge": "12월 겨울 꿀템 #3",
