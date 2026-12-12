@@ -3,7 +3,10 @@
   "items": [
     {
       "id": "chiikawa-cloud-moodlight",
+      "no": 5,
+      "category": "trend",
       "badge": "12/12 꿀템 [05]",
+      "tag": "12/12 꿀템 · 쿠파스 편",
       "title": "먼작귀 미니 구름 무드등 캐릭터 수면등 3종 택1 (하치와레)",
       "price": "21,610원",
       "note": "19% 할인 · 상품평 53개 · 로켓배송",
@@ -14,7 +17,10 @@
     },
     {
       "id": "watermagnet-dehumidifier-300g8",
+      "no": 4,
+      "category": "home",
       "badge": "12/10 꿀템 [04]",
+      "tag": "12/10 꿀템 · 쿠파스 편",
       "title": "물먹는하마 습기제거제 옷장용 300g, 8개",
       "price": "11,960원",
       "note": "29% 할인 · 개당 1,495원 · 상품평 90,588개",
@@ -25,7 +31,10 @@
     },
     {
       "id": "haruon-hotpack-40",
+      "no": 1,
+      "category": "winter",
       "badge": "12/10 핫딜 [01]",
+      "tag": "12/10 핫딜 · 스레드",
       "title": "하루온 추위잡는 군인 해병 포켓용 핫팩 100g 40개",
       "price": "11,860원",
       "note": "50% 할인 · 개당 296원 · 정가 24,000원",
@@ -36,7 +45,10 @@
     },
     {
       "id": "woody-neckwarmer-1plus1",
+      "no": 2,
+      "category": "winter",
       "badge": "12/10 핫딜 [02]",
+      "tag": "12/10 핫딜 · 스레드",
       "title": "[1+1] 우디우디 프리미엄 기모 방한 넥워머",
       "price": "17,900원",
       "note": "70% 할인 · 개당 8,950원 · 에어메쉬로 숨쉬기 편함",
@@ -47,7 +59,10 @@
     },
     {
       "id": "pidgeon-softener-2p3l-6",
+      "no": 3,
+      "category": "home",
       "badge": "12/10 핫딜 [03]",
+      "tag": "12/10 핫딜 · 스레드",
       "title": "피죤 레귤러 섬유유연제 핑크로즈 리필 2.3L 6개",
       "price": "18,180원",
       "note": "40% 할인 · 통당 3,030원 · 정가 30,600원",
@@ -58,7 +73,9 @@
     },
     {
       "id": "comet-condensation-tape",
+      "category": "winter",
       "badge": "12월 겨울 꿀템 #3",
+      "tag": "12월 겨울 꿀템 #3",
       "title": "코멧 결로방지 물흡수 테이프 10cm x 5m",
       "price": "10,640원",
       "note": "38% 할인 · 창틀 물 고이는 라인에 부착 · 두께 3~4mm",
@@ -69,7 +86,9 @@
     },
     {
       "id": "speedy-handwarmer",
+      "category": "winter",
       "badge": "12월 겨울 꿀템 #2",
+      "tag": "12월 겨울 꿀템 #2",
       "title": "스피디 양면발열 손난로 겸 보조배터리 5200mAh",
       "price": "8,400원",
       "note": "71% 할인 · 5200mAh · 양면 발열 · 색상 5가지",
@@ -80,7 +99,9 @@
     },
     {
       "id": "ylians-ym15",
+      "category": "home",
       "badge": "12월 겨울 꿀템 #1",
+      "tag": "12월 겨울 꿀템 #1",
       "title": "Ylians 세탁소용 6중날 보풀제거기",
       "price": "13,990원",
       "note": "85% 할인 · 5단 조절 · 무선 충전 · 추가날 2p",
