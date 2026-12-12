@@ -485,7 +485,9 @@
     numsEl.hidden = false;
     numsEl.innerHTML = '<span class="lbl">영상 번호</span>' + nums.map(function (n) {
       var v = pad2(n);
-      return '<button class="nchip" type="button" data-no="' + v + '" aria-pressed="' + (state.q === v) + '">[' + v + ']</button>';
+      var qd = digits(state.q);
+      var on = qd !== '' && parseInt(qd, 10) === n;
+      return '<button class="nchip" type="button" data-no="' + v + '" aria-pressed="' + on + '">[' + v + ']</button>';
     }).join('');
   }
 
