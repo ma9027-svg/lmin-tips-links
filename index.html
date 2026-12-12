@@ -410,12 +410,8 @@
   function matches(it, cat, q) {
     if (cat !== 'all' && it.cat !== cat) return false;
     if (!q) return true;
-    var qq = q.toLowerCase();
-    if (it.no !== null) {
-      var d = digits(qq);
-      if (d && parseInt(d, 10) === it.no) return true; /* 번호로 바로 찾기 */
-    }
-    return (it.title + ' ' + it.note + ' ' + it.tag).toLowerCase().indexOf(qq) !== -1;
+    return (it.title + ' ' + it.note + ' ' + it.tag + ' ' + it.price)
+      .toLowerCase().indexOf(q.toLowerCase()) !== -1;
   }
 
   /* ── 마크업 ─────────────────────────── */
@@ -494,7 +490,19 @@
   }
 
   function renderList() {
-    var shown = ITEMS.filter(function (it) { return matches(it, state.cat, state.q); });
+    var q = state.q.trim();
+    var shown = null;
+
+    /* "05" · "[05]" · "5번" 처럼 번호만 넣으면 카테고리를 무시하고 그 번호만 */
+    var m = q.match(/^[\[#]?\s*0*(\d{1,2})\s*(번|호)?\s*\]?$/);
+    if (m) {
+      var n = parseInt(m[1], 10);
+      var hit = ITEMS.filter(function (it) { return it.no === n; });
+      if (hit.length) shown = hit;
+    }
+    if (!shown) {
+      shown = ITEMS.filter(function (it) { return matches(it, state.cat, q); });
+    }
 
     if (!shown.length) {
       listEl.innerHTML = '<div class="state">' +
@@ -549,16 +557,21 @@
   });
 
   var timer = null;
+  function applyQuery(v) {
+    state.q = v;
+    if (/^[\[#]?\s*0*(\d{1,2})\s*(번|호)?\s*\]?$/.test(v)) state.cat = 'all'; /* 번호 검색은 전체에서 */
+    clearEl.classList.toggle('show', !!v);
+    render();
+  }
   qEl.addEventListener('input', function () {
     var v = qEl.value.trim();
     clearEl.classList.toggle('show', !!v);
     clearTimeout(timer);
-    timer = setTimeout(function () { state.q = v; render(); }, 120);
+    timer = setTimeout(function () { applyQuery(v); }, 120);
   });
   qEl.addEventListener('search', function () {
-    state.q = qEl.value.trim();
-    clearEl.classList.toggle('show', !!state.q);
-    render();
+    clearTimeout(timer);
+    applyQuery(qEl.value.trim());
   });
   clearEl.addEventListener('click', function () {
     qEl.value = ''; state.q = ''; clearEl.classList.remove('show'); render(); qEl.focus();
