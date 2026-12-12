@@ -253,6 +253,11 @@
   .fine p{margin:0}
   .foot-disc{margin:0 0 7px;color:#8d8378}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* aspect-ratio를 모르는 예전 iOS 인앱 브라우저용 대체 */
+  @supports not (aspect-ratio: 1 / 1){
+    .feat-thumb,.g-thumb{position:relative;height:0;padding-bottom:100%}
+    .feat-thumb img,.g-thumb img{position:absolute;top:0;left:0;width:100%;height:100%}
+  }
   @media (max-width:350px){
     .hero h1{font-size:27px}
     .feat-name{font-size:16.5px}
