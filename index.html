@@ -525,6 +525,8 @@
     var b = e.target.closest ? e.target.closest('.tab') : null;
     if (!b) return;
     state.cat = b.getAttribute('data-cat');
+    /* 카테고리를 고르면 번호·검색어는 풀어서 그 카테고리 전체를 보여 준다 */
+    state.q = ''; qEl.value = ''; clearEl.classList.remove('show');
     render();
   });
 
@@ -533,6 +535,7 @@
     if (!b) return;
     var v = b.getAttribute('data-no');
     state.q = (state.q === v ? '' : v);
+    state.cat = 'all';
     qEl.value = state.q;
     clearEl.classList.toggle('show', !!state.q);
     render();
