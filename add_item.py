@@ -5,7 +5,7 @@
   python3 add_item.py --title "Ylians 보풀제거기" --price "13,990원" \
       --note "85% 할인 · 5단 조절" --badge "12월 겨울 꿀템 #1" \
       --url https://link.coupang.com/a/xxxx --image ../../work/shorts/coupang/img/foo.jpg \
-      --id ylians-ym15
+      --id ylians-ym15 --no 6 --category trend
 
 이미지 경로를 주면 720px JPEG로 리사이즈해 assets/<id>.jpg 로 저장합니다.
 """
@@ -21,7 +21,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 ITEMS = ROOT / "items.json"
 ASSETS = ROOT / "assets"
-PQ = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+PQ = "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+CATS = ("trend", "winter", "home")
 LINK_RE = re.compile(r"^https://link\.coupang\.com/a/[A-Za-z0-9]+$")
 
 
@@ -49,6 +50,10 @@ def main() -> int:
     ap.add_argument("--price", default="")
     ap.add_argument("--note", default="")
     ap.add_argument("--badge", default="")
+    ap.add_argument("--tag", default="", help="카드에 작게 붙는 출처 표시 (예: 12/13 꿀템 · 쿠파스 편)")
+    ap.add_argument("--no", dest="no", default="", help="영상 번호 (예: 6 → 카드에 [06])")
+    ap.add_argument("--category", default="trend", choices=CATS,
+                    help="trend(🔥 요즘 유행템) · winter(❄️ 겨울템) · home(🏠 자취꿀템)")
     ap.add_argument("--id", default="")
     ap.add_argument("--image", default="", help="로컬 이미지 경로(선택)")
     args = ap.parse_args()
@@ -76,10 +81,21 @@ def main() -> int:
             return 4
         image = add_image(src, item_id)
 
+    no = args.no.strip()
+    if no:
+        digits = re.sub(r"[^0-9]", "", no)
+        if not digits:
+            print(f"번호는 숫자로 주세요: {no}", file=sys.stderr)
+            return 5
+        no = int(digits)
+
     today = dt.date.today().isoformat()
     item = {
         "id": item_id,
+        "no": no if no != "" else None,
+        "category": args.category,
         "badge": args.badge.strip(),
+        "tag": args.tag.strip(),
         "title": args.title.strip(),
         "price": args.price.strip(),
         "note": args.note.strip(),
@@ -88,6 +104,8 @@ def main() -> int:
         "added": today,
         "active": True,
     }
+    if item["no"] is None:
+        item.pop("no")
     items.insert(0, item)
     data["updated"] = today
     ITEMS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

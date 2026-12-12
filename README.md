@@ -91,10 +91,13 @@ https://ma9027-svg.github.io/lmin-tips-links/margin/ — 쿠팡·스마트스토
 
 ```bash
 python3 add_item.py --title "상품명" --price "9,900원" --note "50% 할인 · 무선" \
-  --badge "12월 겨울 꿀템 #2" --url "https://link.coupang.com/a/XXXX" \
-  --image work/shorts/coupang/img/foo.jpg --id foo
+  --badge "12/13 꿀템 [06]" --tag "12/13 꿀템 · 쿠파스 편" --no 6 --category trend \
+  --url "https://link.coupang.com/a/XXXX" --image work/shorts/coupang/img/foo.jpg --id foo
 git add -A && git commit -m "add: 상품명" && git push
 ```
+
+- `--no`에 영상에서 안내할 번호를 넣으면 카드에 `[06]`으로 뜨고, 상단 번호 칩·번호 검색에도 자동으로 들어갑니다.
+- `--category`는 `trend` · `winter` · `home` 중 하나입니다.
 
 ## 꼭 지킬 것
 
