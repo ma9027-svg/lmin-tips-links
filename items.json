@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "items": [
+    {
+      "id": "salimyeowang-snowball-gun",
+      "no": 7,
+      "category": "winter",
+      "badge": "12/14 꿀템 [07]",
+      "tag": "12/14 꿀템 · 쿠파스 편",
+      "title": "살림여왕 스노우볼건 화이트, 1개",
+      "price": "22,340원",
+      "note": "44% 할인 · 36 x 26.5cm · 로켓배송",
+      "image": "assets/salimyeowang-snowball-gun.jpg",
+      "url": "https://link.coupang.com/a/jtovMR7wMC",
+      "added": "2026-12-14",
+      "active": true
+    },
     {
       "id": "jaemijon-snow-duck-10p",
       "no": 6,
