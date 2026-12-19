@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "items": [
+    {
+      "id": "laserre-winter-balaclava",
+      "no": 12,
+      "category": "winter",
+      "badge": "12/19 꿀템 [12]",
+      "tag": "12/19 꿀템 · 쿠파스 편",
+      "title": "라세르 겨울 방한 기모 바라클라바",
+      "price": "9,800원",
+      "note": "85% 할인 · 정가 65,000원 · 얼굴·귀·목 한 번에",
+      "image": "assets/laserre-winter-balaclava.jpg",
+      "url": "https://link.coupang.com/a/jBCYP78XXU",
+      "added": "2026-12-19",
+      "active": true
+    },
     {
       "id": "lumier-christmas-snowglobe-moodlight",
       "no": 11,
