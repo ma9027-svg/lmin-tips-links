@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "items": [
+    {
+      "id": "miffy-winter-slippers",
+      "no": 14,
+      "category": "winter",
+      "badge": "12/21 꿀템 [14]",
+      "tag": "12/21 꿀템 · 쿠파스 편",
+      "title": "미피 캐릭터 겨울 털실내화 여성 방한 슬리퍼",
+      "price": "14,500원",
+      "note": "26% 할인 · 정가 19,800원 · 한 사이즈 크게 추천",
+      "image": "assets/miffy-winter-slippers.jpg",
+      "url": "https://link.coupang.com/a/jEWwajHZ6G",
+      "added": "2026-12-21",
+      "active": true
+    },
     {
       "id": "donga-popcorn-color-pen-10",
       "no": 13,
